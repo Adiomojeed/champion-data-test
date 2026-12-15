@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "./page";
 import { Providers } from "./providers";
 
+vi.mock("next/navigation", async () => (await import("@/test/mockNavigation")).mockNextNavigation);
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });

@@ -6,6 +6,8 @@ import { FIXTURE_TIMEOUT_MS } from "@/hooks/useFixture";
 import type { ApiFixture } from "@/types/api";
 import { FixtureView } from "./FixtureView";
 
+vi.mock("next/navigation", async () => (await import("@/test/mockNavigation")).mockNextNavigation);
+
 // A hand-written API response: one round with a played match and a bye.
 const apiResponse: ApiFixture = {
   competitionCode: "TEST",
@@ -90,7 +92,8 @@ describe("FixtureView", () => {
     expect(await screen.findByRole("article", { name: "Carlton v Richmond" })).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(screen.queryByText("Hawthorn")).not.toBeInTheDocument();
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status", { name: "Loading fixture" })).not.toBeInTheDocument();
+    expect(screen.getByText("1 match found")).toBeInTheDocument();
   });
 
   it("shows an error with a retry that loads the fixture (X6)", async () => {

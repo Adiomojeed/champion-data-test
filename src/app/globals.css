@@ -83,9 +83,47 @@
     text-transform: uppercase;
   }
 
+  /* Every enabled button shows the hand cursor (Tailwind 4 leaves buttons on the default arrow). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   /* Visible keyboard focus on the dark background (O7). */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  /* The page scrollbar in the app's colours: a muted thumb on the dark ink track. */
+  html {
+    background-color: var(--ink);
+    scrollbar-color: rgb(255 255 255 / 25%) var(--ink);
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--ink);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 25%);
+    border: 2px solid var(--ink);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+}
+
+/* For rows that scroll sideways (the round selector): still scrollable, no visible bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
