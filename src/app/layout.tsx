@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Archivo, Roboto } from "next/font/google";
+import "./globals.css";
+import { AppHeader } from "@/components/AppHeader";
+import { cn } from "@/lib/utils";
+
+// Archivo at an expanded width stands in for Champion Data's licensed heading font (O6).
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+});
+
+export const metadata: Metadata = {
+  title: "AFL Fixture 2019",
+  description: "The 2019 AFL fixture with round, team and venue filters.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={cn(archivo.variable, roboto.variable)}>
+      <body className="min-h-dvh font-sans antialiased">
+        <AppHeader />
+        {children}
+      </body>
+    </html>
+  );
+}

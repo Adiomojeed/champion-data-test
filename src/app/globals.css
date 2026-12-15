@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * One dark theme in the Champion Data style (O6). shadcn components read these tokens.
+ * The red brand accent is shadcn's `primary`; shadcn's own `accent` is only a subtle hover fill.
+ * --radius is 0, so every shadcn radius utility gives square corners.
+ */
+:root {
+  --ink: #0a1b23;
+  --ink-light: #0c2836;
+  --background: #0c2836;
+  --foreground: #ffffff;
+  --card: rgb(255 255 255 / 5%);
+  --card-foreground: #ffffff;
+  --popover: #0a1b23;
+  --popover-foreground: #ffffff;
+  --primary: #ed1c1a;
+  --primary-foreground: #ffffff;
+  --secondary: rgb(255 255 255 / 10%);
+  --secondary-foreground: #ffffff;
+  --muted: rgb(255 255 255 / 10%);
+  --muted-foreground: rgb(255 255 255 / 75%);
+  --accent: rgb(255 255 255 / 10%);
+  --accent-foreground: #ffffff;
+  --destructive: #ed1c1a;
+  --border: rgb(255 255 255 / 15%);
+  --input: rgb(255 255 255 / 25%);
+  --ring: #ffffff;
+  --radius: 0rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+  --font-heading: var(--font-archivo), system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-ink-light: var(--ink-light);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background: linear-gradient(270deg, var(--ink), var(--ink-light));
+    background-attachment: fixed;
+    @apply text-foreground;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-stretch: 125%;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Visible keyboard focus on the dark background (O7). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
