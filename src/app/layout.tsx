@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Roboto } from "next/font/google";
 import "./globals.css";
+import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
 import { cn } from "@/lib/utils";
 import { Providers } from "./providers";
@@ -26,9 +27,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn(archivo.variable, roboto.variable)}>
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
         <AppHeader />
-        <Providers>{children}</Providers>
+        <div className="flex-1">
+          <Providers>{children}</Providers>
+        </div>
+        <AppFooter />
       </body>
     </html>
   );

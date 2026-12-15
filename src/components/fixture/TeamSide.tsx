@@ -18,7 +18,11 @@ export function TeamSide({ team, side, won }: TeamSideProps) {
       : "sm:flex-row sm:justify-start sm:text-left";
 
   return (
-    <div className={`flex min-w-0 flex-col items-center gap-2 text-center sm:gap-4 ${layout}`}>
+    // On mobile the side sits at the top of the card's row, so both logos line up even when
+    // only one name wraps onto two lines. From sm it is one row, centred.
+    <div
+      className={`flex min-w-0 flex-col items-center gap-2 self-start text-center sm:gap-4 sm:self-center ${layout}`}
+    >
       <TeamLogo team={team} />
       <span
         className={`min-w-0 text-[15px] leading-tight break-words sm:text-base ${won ? "font-bold" : "font-normal text-white/85"}`}

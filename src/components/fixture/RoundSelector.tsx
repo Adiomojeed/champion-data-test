@@ -24,7 +24,7 @@ const BUTTON =
 const CIRCLE = "flex size-9 items-center justify-center rounded-full transition-colors lg:size-8";
 // "All" is three letters, so its circle stretches into a pill with padding either side.
 const ALL_PILL = "flex h-9 items-center justify-center rounded-full px-3.5 transition-colors lg:h-8";
-const SELECTED = "bg-primary text-primary-foreground";
+const SELECTED = "bg-primary-fill text-primary-foreground";
 const UNSELECTED = "text-white/80 group-hover:bg-white/10 group-hover:text-white";
 
 /**

@@ -33,7 +33,8 @@ export function MatchCard({ match }: { match: Match }) {
       <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-6">
         <TeamSide team={home.team} side="home" won={result === "home"} />
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* On mobile the points sit level with the logos (56px tall), not the names below. */}
+        <div className="flex h-14 items-center gap-2 self-start sm:h-auto sm:gap-3 sm:self-center">
           <ScoreText score={home.score} dimmed={result === "away"} />
           <span aria-hidden="true" className="text-xl text-muted-foreground">
             –

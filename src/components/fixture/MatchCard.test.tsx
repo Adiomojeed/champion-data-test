@@ -41,6 +41,14 @@ describe("MatchCard", () => {
     );
   });
 
+  it("pins both team sides to the top on mobile so the logos line up, centred from sm", () => {
+    render(<MatchCard match={carltonRichmond} />);
+    for (const name of ["Carlton logo", "Richmond logo"]) {
+      const side = screen.getByRole("img", { name }).closest(".flex-col");
+      expect(side).toHaveClass("self-start", "sm:self-center");
+    }
+  });
+
   it("puts home on the left and away on the right (L4)", () => {
     render(<MatchCard match={carltonRichmond} />);
     const text = card().textContent ?? "";

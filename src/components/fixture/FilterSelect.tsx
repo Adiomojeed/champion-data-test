@@ -22,7 +22,7 @@ export function FilterSelect({ label, allLabel, value, options, onChange }: Filt
         aria-label={label}
         value={value ?? ""}
         onChange={(event) => onChange(event.target.value || undefined)}
-        className={`h-11 w-full min-w-0 cursor-pointer appearance-none truncate border bg-ink py-0 pr-10 pl-3 text-sm text-foreground outline-none focus:border-primary focus-visible:outline-none ${
+        className={`h-11 w-full min-w-0 cursor-pointer appearance-none truncate border bg-ink py-0 pr-10 pl-3 text-sm text-foreground outline-none focus:border-primary focus:bg-white/10 focus-visible:outline-none ${
           value ? "border-primary" : "border-input hover:border-white/50"
         }`}
       >

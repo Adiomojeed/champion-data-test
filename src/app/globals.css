@@ -17,6 +17,9 @@
   --popover: #0a1b23;
   --popover-foreground: #ffffff;
   --primary: #ed1c1a;
+  /* Red behind white text. #ed1c1a gives 4.39:1 with white, just under the 4.5:1 that O7
+     needs, so filled buttons use this barely darker red (4.74:1). */
+  --primary-fill: #e31a18;
   --primary-foreground: #ffffff;
   --secondary: rgb(255 255 255 / 10%);
   --secondary-foreground: #ffffff;
@@ -43,6 +46,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-fill: var(--primary-fill);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -97,6 +101,8 @@
 
   /* The page scrollbar in the app's colours: a muted thumb on the dark ink track. */
   html {
+    /* Keep anything scrolled to (keyboard focus, scrollIntoView) clear of the sticky navbar. */
+    scroll-padding-top: 5rem;
     background-color: var(--ink);
     scrollbar-color: rgb(255 255 255 / 25%) var(--ink);
   }
