@@ -11,7 +11,7 @@ export function logoUrl(code: string): string {
 
 // The logo and the fallback badge share one fixed box, so a failed logo causes no layout
 // shift (X5).
-const BOX = "flex size-10 shrink-0 items-center justify-center";
+const BOX = "flex size-14 shrink-0 items-center justify-center sm:size-16";
 
 /** Team logo from S3 by team code (M4), with a team-code badge if it fails to load (X5). */
 export function TeamLogo({ team }: { team: Team }) {
@@ -29,7 +29,7 @@ export function TeamLogo({ team }: { team: Team }) {
       <span
         role="img"
         aria-label={`${team.name} logo`}
-        className={`${BOX} border border-border bg-secondary text-[10px] font-bold tracking-tight`}
+        className={`${BOX} border border-border bg-secondary text-sm font-bold tracking-tight`}
       >
         {team.code}
       </span>
@@ -44,8 +44,8 @@ export function TeamLogo({ team }: { team: Team }) {
         ref={imgRef}
         src={logoUrl(team.code)}
         alt={`${team.name} logo`}
-        width={40}
-        height={40}
+        width={64}
+        height={64}
         loading="lazy"
         className="size-full object-contain"
         onError={() => setFailed(true)}

@@ -18,10 +18,10 @@ export function TeamSide({ team, side, won }: TeamSideProps) {
       : "sm:flex-row sm:justify-start sm:text-left";
 
   return (
-    <div className={`flex min-w-0 flex-col items-center gap-1.5 text-center sm:gap-3 ${layout}`}>
+    <div className={`flex min-w-0 flex-col items-center gap-2 text-center sm:gap-4 ${layout}`}>
       <TeamLogo team={team} />
       <span
-        className={`min-w-0 text-sm leading-tight break-words ${won ? "font-bold" : "font-normal text-white/85"}`}
+        className={`min-w-0 text-[15px] leading-tight break-words sm:text-base ${won ? "font-bold" : "font-normal text-white/85"}`}
       >
         {team.name}
         {won && <span className="sr-only"> (winner)</span>}

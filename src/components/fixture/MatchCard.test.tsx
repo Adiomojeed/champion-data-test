@@ -44,15 +44,17 @@ describe("MatchCard", () => {
   it("puts home on the left and away on the right (L4)", () => {
     render(<MatchCard match={carltonRichmond} />);
     const text = card().textContent ?? "";
-    expect(text.indexOf("Carlton")).toBeLessThan(text.indexOf("9.10 (64)"));
-    expect(text.indexOf("9.10 (64)")).toBeLessThan(text.indexOf("14.13 (97)"));
-    expect(text.indexOf("14.13 (97)")).toBeLessThan(text.indexOf("Richmond"));
+    expect(text.indexOf("Carlton")).toBeLessThan(text.indexOf("64"));
+    expect(text.indexOf("64")).toBeLessThan(text.indexOf("97"));
+    expect(text.indexOf("97")).toBeLessThan(text.indexOf("Richmond"));
   });
 
-  it("shows both scores as goals.behinds (points) (M5, L7)", () => {
+  it("shows both scores as points only, without goals and behinds (M5, L7)", () => {
     render(<MatchCard match={carltonRichmond} />);
-    expect(within(card()).getByText((_, el) => el?.textContent === "9.10 (64)")).toBeInTheDocument();
-    expect(within(card()).getByText((_, el) => el?.textContent === "14.13 (97)")).toBeInTheDocument();
+    expect(within(card()).getByText("64")).toBeInTheDocument();
+    expect(within(card()).getByText("97")).toBeInTheDocument();
+    expect(card()).not.toHaveTextContent("9.10");
+    expect(card()).not.toHaveTextContent("14.13");
   });
 
   it("marks the winner for screen readers too, not only by weight (M5)", () => {
@@ -65,14 +67,23 @@ describe("MatchCard", () => {
   it("shows a draw with no winner highlighted (X4)", () => {
     render(<MatchCard match={draw} />);
     expect(within(card()).queryByText("(winner)")).not.toBeInTheDocument();
-    expect(within(card()).getByText("Draw")).toBeInTheDocument();
+    expect(within(card()).getByText("Match drawn")).toBeInTheDocument();
   });
 
-  it("shows the kick-off time in the venue's zone, as a machine-readable time (M2, L5)", () => {
+  it("shows the kick-off time in the venue's zone, as a machine-readable time, then (FT) (M2, L5)", () => {
     render(<MatchCard match={carltonRichmond} />);
     const time = within(card()).getByText("7:25 pm AEDT");
     expect(time.tagName).toBe("TIME");
     expect(time).toHaveAttribute("datetime", "2019-03-21T08:25:00.000Z");
+    expect(time.parentElement).toHaveTextContent("7:25 pm AEDT (FT)");
+    expect(within(card()).getByTitle("Full time")).toHaveTextContent("(FT)");
+  });
+
+  it("shows who won and by how many points, above the venue (M5)", () => {
+    render(<MatchCard match={carltonRichmond} />);
+    const summary = within(card()).getByText("Richmond won by 33 points");
+    const venue = within(card()).getByText("MCG");
+    expect(summary.compareDocumentPosition(venue) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("shows the venue name (M6)", () => {

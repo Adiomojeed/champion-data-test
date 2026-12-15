@@ -3,6 +3,7 @@ import { Archivo, Roboto } from "next/font/google";
 import "./globals.css";
 import { AppHeader } from "@/components/AppHeader";
 import { cn } from "@/lib/utils";
+import { Providers } from "./providers";
 
 // Archivo at an expanded width stands in for Champion Data's licensed heading font (O6).
 const archivo = Archivo({
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={cn(archivo.variable, roboto.variable)}>
       <body className="min-h-dvh font-sans antialiased">
         <AppHeader />
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

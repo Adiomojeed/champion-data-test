@@ -12,10 +12,10 @@ export function venueDateKey(utc: string, timeZone: string): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
-/** Date heading, for example "Thursday March 21" (L3, M2). */
+/** Date heading as "day, month date", for example "Thursday, March 21" (L3, M2). */
 export function formatDateHeading(utc: string, timeZone: string): string {
   const part = partsOf(utc, timeZone, { weekday: "long", month: "long", day: "numeric" });
-  return `${part("weekday")} ${part("month")} ${part("day")}`;
+  return `${part("weekday")}, ${part("month")} ${part("day")}`;
 }
 
 /** Kick-off time with the venue's zone, for example "7:25 pm AEDT" (L5, M2). */

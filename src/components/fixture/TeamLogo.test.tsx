@@ -25,13 +25,15 @@ describe("TeamLogo", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
-  it("keeps the same 40px box for the logo and the badge, so nothing shifts (X5)", () => {
+  it("keeps the same box size for the logo and the badge, so nothing shifts (X5)", () => {
     const { container } = render(<TeamLogo team={portAdelaide} />);
-    const logoBox = container.firstElementChild?.className ?? "";
+    const sizeClasses = () =>
+      (container.firstElementChild?.className ?? "").split(" ").filter((c) => c.includes("size-"));
+    const logoBox = sizeClasses();
     fireEvent.error(screen.getByRole("img"));
-    const badgeBox = container.firstElementChild?.className ?? "";
+    const badgeBox = sizeClasses();
 
-    expect(logoBox).toContain("size-10");
-    expect(badgeBox).toContain("size-10");
+    expect(logoBox).toEqual(["size-14", "sm:size-16"]);
+    expect(badgeBox).toEqual(logoBox);
   });
 });
