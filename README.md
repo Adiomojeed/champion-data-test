@@ -4,7 +4,7 @@ A mobile-first React client that shows the 2019 AFL fixture from the coding test
 styled after championdata.com. Built with Next.js (App Router), TypeScript, Tailwind CSS and
 TanStack Query.
 
-**Live site:** https://champion-data-test.vercel.app
+**Live site:** https://cdt-adiomojeed.vercel.app
 
 - Every match from the API, grouped by round and then by date, with byes left out (207 matches).
 - Team, venue and round filters (finals included) that combine and are kept in the URL.
@@ -185,7 +185,7 @@ All behaviour was checked by running it, not taken from the agent's own descript
 
 ## Deploy
 
-Live at https://champion-data-test.vercel.app.
+Live at https://cdt-adiomojeed.vercel.app.
 
 The Vercel project is connected to this GitHub repository: every push to `main` deploys to
 production, and other branches get preview deployments. It uses Vercel's default Next.js
