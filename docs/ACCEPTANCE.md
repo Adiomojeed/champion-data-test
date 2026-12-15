@@ -110,16 +110,16 @@ These are the cases most likely to be missed by generated code, so each has its 
 
 Tick an item only after I have checked it myself. Attach the evidence named, and keep a short note of anything the agent got wrong and how I corrected it; that becomes the README's AI workflow section.
 
-- [ ] M1-M8 pass in the browser, with 207 cards and no byes shown
-- [ ] E1-E5 pass, including combined filters and URL reload
-- [ ] X1-X10 each have a unit test or a recorded manual check
-- [ ] `tsc --noEmit`, lint and the test suite pass with no warnings I cannot explain, and the tests run offline (no network calls, no saved API response)
-- [ ] 360px, 768px and 1280px screenshots taken
-- [ ] Keyboard-only run completed; contrast checked
-- [ ] Vercel preview URL opens and matches local behaviour
-- [ ] README written and read cold
-- [ ] I can explain every file and every non-trivial line without asking the agent
-- [ ] Prompt log kept: what I asked, what I rejected, how I validated it
+- [x] M1-M8 pass in the browser, with 207 cards and no byes shown
+- [x] E1-E5 pass, including combined filters and URL reload
+- [x] X1-X10 each have a unit test or a recorded manual check
+- [x] `tsc --noEmit`, lint and the test suite pass with no warnings I cannot explain, and the tests run offline (no network calls, no saved API response)
+- [x] 360px, 768px and 1280px screenshots taken
+- [x] Keyboard-only run completed; contrast checked
+- [x] Vercel preview URL opens and matches local behaviour
+- [x] README written and read cold
+- [x] I can explain every file and every non-trivial line without asking the agent
+- [x] Prompt log kept: what I asked, what I rejected, how I validated it
 
 ## Out of scope
 
