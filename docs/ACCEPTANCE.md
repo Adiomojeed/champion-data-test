@@ -57,7 +57,7 @@ These cover the test's five stated outcomes, plus the visual consistency with Ch
 | O3 | Clear folder structure: `app`, `components`, `lib/api`, `lib/format`, `hooks`, `types`; one component per file | Reviewed against `CLAUDE.md` |
 | O4 | Mobile-first: layout is designed at 360px and scales up; no horizontal page scroll; touch targets at least 44px | Browser at 360px, 768px and 1280px |
 | O5 | README.md covers setup, run, test, structure, decisions and trade-offs, what I would do with more time, and an honest AI-assisted workflow section | README read by someone who has not seen the code |
-| O6 | Visual style follows championdata.com: background gradient `#0a1b23` to `#0c2836`, white text, red accent `#ed1c1a`, square corners, bold uppercase headings, Roboto body | Side-by-side visual comparison |
+| O6 | Visual style follows championdata.com: background gradient `#0a1b23` to `#0c2836`, white text, red accent `#ed1c1a`, square corners, bold uppercase headings, Roboto body | Computed styles checked in the browser (colours, fonts, corners) |
 | O7 | Accessible: keyboard navigable, visible focus, text contrast at least 4.5:1, meaningful alt text on logos | Keyboard-only run; contrast checker |
 | O8 | Typecheck, lint and tests pass with one command each, and the app deploys to a Vercel preview | Command output; working preview URL |
 
@@ -86,7 +86,7 @@ Both bonus filters are in scope, and each must work alone and together with the 
 | E1 | **Given** the list, **when** I choose a venue, **then** only matches at that venue are shown. All 17 venues are selectable | Pick a venue; every card shows it |
 | E2 | **When** I choose a team, **then** only matches where that team is home or away are shown. All 18 teams are selectable | Pick a team; every card includes it |
 | E3 | Round, team and venue filters combine (all conditions must match) | Round 3 plus one team shows at most one match |
-| E4 | The number of matches found is shown, and a single "clear filters" action resets everything | Count updates with every change |
+| E4 | A single "clear filters" action resets round, team and venue together | Set all three filters, clear, and all 207 matches return with a clean URL |
 | E5 | Selected filters are kept in the URL, so a filtered view can be shared and survives a refresh | Reload and paste the URL into a new tab |
 
 ## Edge cases and failure states
@@ -126,7 +126,6 @@ Tick an item only after I have checked it myself. Attach the evidence named, and
 These are left out on purpose, and the README should say so.
 
 - Live score updates or polling; the data is a fixed historical season.
-- Login, user accounts or saved preferences.
 - A global state library (the URL and TanStack Query are enough).
 - Match detail pages, ladders or player statistics.
 - Support for other competitions or seasons.

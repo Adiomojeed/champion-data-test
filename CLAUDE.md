@@ -56,7 +56,8 @@ Endpoint: https://0p0s8y841d.execute-api.ap-southeast-2.amazonaws.com/test/react
 
 ## Filters
 Round, team and venue combine (all must match). Selected filters live in the URL query string.
-Show the number of matches found, a clear-filters action, an empty state and an error state with retry.
+Show a clear-filters action, an empty state and an error state with retry. The match count is not shown on screen
+(it is announced to screen readers only).
 
 ## Workflow rules
 1. Plan first, then wait for my approval before writing code.
