@@ -19,8 +19,8 @@ interface RoundSelectorProps {
 // buttons share the row so all 27 rounds fit without scrolling.
 const BUTTON =
   "group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center text-sm font-bold tabular-nums lg:min-w-0 lg:flex-1";
-// Unselected rounds are plain text; the selected one sits in a red circle, the one place the
-// app uses round corners.
+// Unselected rounds are plain text; the selected one sits in a red circle (round shapes are kept
+// to markers like this and the back-to-top button; everything else is square).
 const CIRCLE = "flex size-9 items-center justify-center rounded-full transition-colors lg:size-8";
 // "All" is three letters, so its circle stretches into a pill with padding either side.
 const ALL_PILL = "flex h-9 items-center justify-center rounded-full px-3.5 transition-colors lg:h-8";

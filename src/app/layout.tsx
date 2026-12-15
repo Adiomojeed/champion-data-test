@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Roboto } from "next/font/google";
 import "./globals.css";
 import { AppFooter } from "@/components/AppFooter";
+import { BackToTop } from "@/components/BackToTop";
 import { AppHeader } from "@/components/AppHeader";
 import { cn } from "@/lib/utils";
 import { Providers } from "./providers";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Providers>{children}</Providers>
         </div>
         <AppFooter />
+        <BackToTop />
       </body>
     </html>
   );
